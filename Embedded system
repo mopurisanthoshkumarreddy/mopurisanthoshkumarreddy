@@ -1,0 +1,38 @@
+#include <Servo.h>
+#include <SoftwareSerial.h>
+
+Servo servo1;
+Servo servo2;
+
+SoftwareSerial BT(2, 3);
+
+void setup() {
+  Serial.begin(9600);
+  BT.begin(9600);
+
+  servo1.attach(9);
+  servo2.attach(10);
+
+  servo1.write(0);
+  servo2.write(0);
+
+  Serial.println("Bluetooth Servo Control Ready!");
+}
+
+void loop() {
+  if (BT.available()) {
+    char command = BT.read();
+    Serial.print("Received: ");
+    Serial.println(command);
+
+    if (command == '1') {
+      servo1.write(90);
+      Serial.println("Servo 1 moved to 90");
+    }
+
+    if (command == '2') {
+      servo2.write(180);
+      Serial.println("Servo 2 moved to 180");
+    }
+  }
+}
